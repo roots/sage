@@ -2,3 +2,17 @@
 @source "../../app/**/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
+
+@theme static {
+  --font-sans: "Alyamama", Georgia, serif;
+  --color-gold: #c59533;
+  --color-gold-deep: #8f6816;
+  --color-ink: #1a140c;
+  --color-muted: #5c5144;
+  --color-card: #fffdf8;
+  --color-paper: #ffffff;
+  --color-night: #000000;
+  --color-night-ink: #f6f1e6;
+}
+
+@import "./site.css";

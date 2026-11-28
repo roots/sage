@@ -4,7 +4,7 @@
   "version": 3,
   "settings": {
     "layout": {
-      "contentSize": "48rem"
+      "contentSize": "38rem"
     },
     "background": {
       "backgroundImage": true
@@ -16,7 +16,17 @@
       "defaultDuotone": false,
       "defaultGradients": false,
       "defaultPalette": false,
-      "duotone": []
+      "duotone": [],
+      "palette": [
+        { "slug": "gold", "color": "#c59533", "name": "Gold" },
+        { "slug": "gold-deep", "color": "#8f6816", "name": "Gold deep" },
+        { "slug": "ink", "color": "#1a140c", "name": "Ink" },
+        { "slug": "muted", "color": "#5c5144", "name": "Muted" },
+        { "slug": "card", "color": "#fffdf8", "name": "Card" },
+        { "slug": "paper", "color": "#ffffff", "name": "Paper" },
+        { "slug": "night", "color": "#000000", "name": "Night" },
+        { "slug": "night-ink", "color": "#f6f1e6", "name": "Night ink" }
+      ]
     },
     "custom": {
       "spacing": {},
@@ -31,7 +41,14 @@
     },
     "typography": {
       "defaultFontSizes": false,
-      "customFontSize": false
+      "customFontSize": false,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Alyamama\", Georgia, serif",
+          "name": "Alyamama",
+          "slug": "alyamama"
+        }
+      ]
     }
   }
 }
