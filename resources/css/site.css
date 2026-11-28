@@ -1,0 +1,390 @@
+@font-face {
+  font-family: "Alyamama";
+  src: url("../fonts/Alyamama.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font: "Alyamama", Georgia, serif;
+  --bg: #ffffff;
+  --ink: #1a140c;
+  --gold: #c59533;
+  --gold-deep: #8f6816;
+  --muted: #5c5144;
+  --card: #fffdf8;
+  --radius: 1.05rem;
+  --shadow: 0 18px 42px rgba(90, 58, 12, 0.12), 0 2px 8px rgba(90, 58, 12, 0.06);
+  --btn-shadow: 0 8px 18px rgba(197, 149, 51, 0.28);
+  --btn-shadow-hover: 0 10px 22px rgba(197, 149, 51, 0.42);
+  color-scheme: light;
+}
+
+:root[data-theme="night"] {
+  --bg: #000000;
+  --ink: #f6f1e6;
+  --gold: #c59533;
+  --gold-deep: #c59533;
+  --muted: #c4b8a4;
+  --card: #111111;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 149, 51, 0.32);
+  --btn-shadow: 0 8px 20px rgba(197, 149, 51, 0.34);
+  --btn-shadow-hover: 0 10px 24px rgba(197, 149, 51, 0.5);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3, p, blockquote {
+  font-weight: 300;
+}
+
+.packet-title {
+  font-weight: 900;
+}
+
+button, input, textarea, output {
+  font: inherit;
+  color: inherit;
+}
+
+.wrap {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.4rem 3rem;
+}
+
+.hero {
+  text-align: center;
+}
+
+.mark {
+  display: block;
+  width: 5.6rem;
+  height: auto;
+  margin: 0 auto 1.7rem;
+  filter: drop-shadow(0 10px 16px rgba(140, 96, 20, 0.32));
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--gold-deep);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--gold-deep);
+  font-size: clamp(2.7rem, 8vw, 4.4rem);
+  line-height: 0.95;
+  font-weight: 300;
+}
+
+main h1 {
+  margin: 0 0 0.6rem;
+  color: var(--gold-deep);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 300;
+}
+
+.lede {
+  margin: 1.4rem auto 0;
+  max-width: 28rem;
+}
+
+.ornament {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 2.2rem auto;
+  border-radius: 0.16rem;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 5px 12px rgba(140, 96, 20, 0.4);
+}
+
+.packet {
+  background: var(--card);
+  border-radius: 1.6rem;
+  padding: 1.45rem 1.2rem 1.55rem;
+  box-shadow: var(--shadow);
+}
+
+.packet-title {
+  margin: 0 0 0.4rem;
+  text-align: center;
+  color: var(--gold-deep);
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.set-mockup {
+  margin: 0 0 1rem;
+}
+
+.set-mockup img {
+  display: none;
+  width: 100%;
+  height: auto;
+  border-radius: 1.15rem;
+  filter: drop-shadow(0 16px 24px rgba(70, 46, 8, 0.28));
+}
+
+.packet[data-count="seven"][data-finish="white"] .for-seven.for-white,
+.packet[data-count="seven"][data-finish="black"] .for-seven.for-black,
+.packet[data-count="thirteen"][data-finish="white"] .for-thirteen.for-white,
+.packet[data-count="thirteen"][data-finish="black"] .for-thirteen.for-black {
+  display: block;
+}
+
+.choice {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 0.95rem;
+}
+
+.choice button {
+  flex: 1;
+}
+
+button,
+.buy {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.buy {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+button:hover,
+.buy:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+button:active,
+.buy:active {
+  box-shadow: 0 3px 10px rgba(197, 149, 51, 0.22);
+}
+
+.choice button[aria-pressed="true"],
+.choice button[aria-pressed="true"]:hover {
+  color: var(--gold-deep);
+  background: transparent;
+  border-color: var(--gold);
+  box-shadow: var(--btn-shadow), inset 0 0 0 1px var(--gold);
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.paths button {
+  width: 100%;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  color: var(--gold-deep);
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 300;
+}
+
+.sheet {
+  width: min(32rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.7rem 1.4rem 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
+  border-radius: 1.6rem;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  box-shadow: var(--shadow);
+}
+
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.sheet p {
+  margin: 0 0 1.1rem;
+}
+
+.dialog-close {
+  float: right;
+  margin: -0.4rem 0 0.4rem 0.8rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--bg) 88%, var(--gold) 12%);
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  box-shadow:
+    inset 0 1px 2px rgba(70, 46, 8, 0.08),
+    0 8px 18px rgba(70, 46, 8, 0.08);
+}
+
+textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.hint, .payment, .status, footer {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.payment {
+  margin: 0.8rem 0 0;
+}
+
+.status {
+  min-height: 1.2em;
+  margin: 0;
+}
+
+footer {
+  margin-top: 3.2rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.35rem 0;
+}
+
+a {
+  color: var(--gold-deep);
+}
+
+a.mark-home {
+  display: block;
+  width: 5.6rem;
+  margin: 0 auto 1.7rem;
+}
+
+a.mark-home .mark {
+  margin: 0;
+}
+
+.nav-primary {
+  margin-top: 1.6rem;
+}
+
+.nav-primary .nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-primary .nav a,
+.wp-element-button,
+.wp-block-button__link,
+a.button,
+button.button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--btn-shadow);
+}
+
+.entry-title a {
+  text-decoration: none;
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .buy {
+    transition: none;
+  }
+}
+
+noscript {
+  display: block;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1rem 1.4rem 3rem;
+}
