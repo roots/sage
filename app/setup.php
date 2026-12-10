@@ -45,9 +45,8 @@ add_action('enqueue_block_editor_assets', function () {
 /**
  * Inject scripts into the block editor.
  *
- * Printed after core's import map (priority 9), as browsers
- * that don't merge import maps, like Safari, ignore one
- * that follows a module script or preload.
+ * Printed after core's import map (priority 9), as Firefox
+ * ignores an import map that follows a module script or preload.
  *
  * @return void
  */
