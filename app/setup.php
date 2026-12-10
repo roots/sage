@@ -24,24 +24,38 @@ add_filter('block_editor_settings_all', function ($settings) {
 });
 
 /**
- * Inject scripts into the block editor.
+ * Enqueue the block editor script dependencies.
  *
  * @return void
  */
-add_action('admin_head', function () {
+add_action('enqueue_block_editor_assets', function () {
+    if (Vite::isRunningHot()) {
+        return;
+    }
+
+    $dependencies = json_decode(Vite::content('editor.deps.json'));
+
+    foreach ($dependencies as $dependency) {
+        if (! wp_script_is($dependency)) {
+            wp_enqueue_script($dependency);
+        }
+    }
+});
+
+/**
+ * Inject scripts into the block editor.
+ *
+ * Printed after core's import map (priority 9), as browsers
+ * that don't merge import maps, like Safari, ignore one
+ * that follows a module script or preload.
+ *
+ * @return void
+ */
+add_action('admin_print_footer_scripts', function () {
     if (! get_current_screen()?->is_block_editor()) {
         return;
     }
 
-    if (! Vite::isRunningHot()) {
-        $dependencies = json_decode(Vite::content('editor.deps.json'));
-
-        foreach ($dependencies as $dependency) {
-            if (! wp_script_is($dependency)) {
-                wp_enqueue_script($dependency);
-            }
-        }
-    }
     echo Vite::withEntryPoints([
         'resources/js/editor.js',
     ])->toHtml();
