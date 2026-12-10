@@ -1,1 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+/* Unlayered so utilities can override WordPress's unlayered theme.json and block styles */
+@import "tailwindcss/utilities.css";
