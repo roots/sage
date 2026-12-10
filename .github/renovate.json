@@ -1,5 +1,5 @@
 {
-  "baseBranches": [
+  "baseBranchPatterns": [
     "main"
   ],
   "commitMessageAction": "⬆️ Bump",
@@ -8,15 +8,20 @@
     "config:recommended",
     "schedule:weekly"
   ],
-  "rangeStrategy": "bump",
+  "rangeStrategy": "replace",
+  "ignoreDeps": ["php"],
   "packageRules": [
     {
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin"
-      ],
-      "enabled": true
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["node"],
+      "enabled": false
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
     }
   ],
   "timezone": "America/Detroit"

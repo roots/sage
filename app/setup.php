@@ -24,12 +24,12 @@ add_filter('block_editor_settings_all', function ($settings) {
 });
 
 /**
- * Inject scripts into the block editor.
+ * Enqueue the block editor script dependencies.
  *
  * @return void
  */
-add_filter('admin_head', function () {
-    if (! get_current_screen()?->is_block_editor()) {
+add_action('enqueue_block_editor_assets', function () {
+    if (Vite::isRunningHot()) {
         return;
     }
 
@@ -39,6 +39,20 @@ add_filter('admin_head', function () {
         if (! wp_script_is($dependency)) {
             wp_enqueue_script($dependency);
         }
+    }
+});
+
+/**
+ * Inject scripts into the block editor.
+ *
+ * Printed after core's import map (priority 9), as Firefox
+ * ignores an import map that follows a module script or preload.
+ *
+ * @return void
+ */
+add_action('admin_print_footer_scripts', function () {
+    if (! get_current_screen()?->is_block_editor()) {
+        return;
     }
 
     echo Vite::withEntryPoints([
@@ -56,6 +70,13 @@ add_filter('theme_file_path', function ($path, $file) {
         ? public_path('build/assets/theme.json')
         : $path;
 }, 10, 2);
+
+/**
+ * Disable on-demand block asset loading.
+ *
+ * @link https://core.trac.wordpress.org/ticket/61965
+ */
+add_filter('should_load_separate_core_block_assets', '__return_false');
 
 /**
  * Register the initial theme setup.
